@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Science Courses - Alisha Nest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <img src="images/logoaq.jpg" alt="Alisha Nest Logo" />
+      <h2>ALISHANEST</h2>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <div class="dropdown">
+        <a href="courses.html" class="dropbtn">Courses ▼</a>
+        <div class="dropdown-content">
+          <a href="p.course.html">Programming</a>
+          <a href="english.html">English</a>
+          <a href="science.html" class="active">Science</a>
+          <a href="design.html">Design</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <div class="search-container">
+        <input id="search-input" type="text" placeholder="Search science topics..." />
+        <button onclick="searchSite()">Search</button>
+      </div>
+      <button id="theme-toggle">Dark  Mode</button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Science & Mathematics Courses</h1>
+      <p>Explore Physics, Chemistry, Biology, Mathematics, Astronomy and Geography through interactive experiments and lessons.</p>
+    </section>
+
+    <!-- Science Subjects & Videos - 6 Videos -->
+    <section class="experiments-section">
+      <h2>Science & Mathematics Courses</h2>
+      <div class="science-content">
+        <!-- Physics -->
+        <div class="experiment-item">
+          <h4>Physics Demo</h4>
+          <video controls width="100%">
+            <source src="images/phyyt.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>Understand fundamental physics principles and laws</p>
+        </div>
+        
+        <!-- Chemistry -->
+        <div class="experiment-item">
+          <h4>Chemistry Experiment</h4>
+          <video controls width="100%">
+            <source src="images/chemistryyt.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>Watch amazing chemical reactions and experiments</p>
+        </div>
+        
+        <!-- Biology -->
+        <div class="experiment-item">
+          <h4>Biology Lab</h4>
+          <video controls width="100%">
+            <source src="images/bioyt.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>Explore biological specimens and life processes</p>
+        </div>
+
+        <!-- Mathematics -->
+        <div class="experiment-item">
+          <h4>Mathematics Basics</h4>
+          <video controls width="100%">
+            <source src="images/math.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>Learn fundamental mathematical concepts and problem solving</p>
+        </div>
+
+        <!-- Astronomy -->
+        <div class="experiment-item">
+          <h4>Astronomy Guide</h4>
+          <video controls width="100%">
+            <source src="images/realastro.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>Explore stars, planets and our universe</p>
+        </div>
+
+        <!-- Geography -->
+        <div class="experiment-item">
+          <h4>Geography & Earth Science</h4>
+          <video controls width="100%">
+            <source src="images/astronmoy.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>Understand Earth's structure, climate and landscapes</p>
+        </div>
+      </div>
+    </section>
+
+  
+      
+ 
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© 2025 ALISHANEST. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank"><img src="images/Facebook.jpg" alt="Facebook"></a>
+        <a href="https://www.instagram.com" target="_blank"><img src="images/instagram.jpg" alt="Instagram"></a>
+        <a href="https://www.youtube.com" target="_blank"><img src="images/youtube.jpg" alt="YouTube"></a>
+      </div>
+    </footer>
+  </main> 
+
+  <script src="script.js"></script>
+</body>
+</html>

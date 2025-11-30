@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Course-Alisha Nest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <img src="images/logoaq.jpg" alt="EduLearn Logo" />
+      <h2>ALISHANEST</h2>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <div class="dropdown">
+        <a href="courses.html" class="dropbtn active">Courses ▼</a>
+        <div class="dropdown-content">
+          <a href="p.course.html">Programming</a>
+          <a href="english.html">English</a>
+          <a href="science.html">Science</a>
+           <a href="design.html">Design</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </aside>
+
+  <!--Main Content -->
+  <div class="main-content">
+    <div class="topbar">
+      <div class="search-container">
+        <input id="search-input" type="text" placeholder="Search courses..." />
+        <button onclick="searchSite()">Search</button>
+      </div>
+      <button id="theme-toggle">Dark  Mode</button>
+    </div>
+
+    <!-- Course Intro -->
+    <section class="course-intro">
+      <h2>Our Popular Courses</h2>
+      <hr>
+      <p>Choose from our carefully designed courses and start your learning journey today with expert guidance and interactive content.</p>
+      
+      <!-- Quick Course Links -->
+      <div class="quick-links">
+        <a href="p.course.html" class="quick-link"> Programming</a>
+        <a href="english.html" class="quick-link"> English</a>
+        <a href="science.html" class="quick-link"> Science</a>
+      </div>
+    </section>
+
+    <!-- Professional Registration Form -->
+    <section class="professional-enroll-section">
+      <div class="enroll-container">
+        <div class="enroll-header">
+          <h2>Start Your Learning Journey</h2>
+          <p>Join thousands of students already learning with EduLearn</p>
+        </div>
+
+        <form id="enrollForm" class="professional-form">
+          <div class="form-group">
+            <label for="enrollName">Full Name *</label>
+            <input type="text" id="enrollName" placeholder="Enter your full name" required>
+            <div class="error-message" id="nameError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="enrollEmail">Email Address *</label>
+            <input type="email" id="enrollEmail" placeholder="Enter your email" required>
+            <div class="error-message" id="emailError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="enrollPassword">Create Password *</label>
+            <input type="password" id="enrollPassword" placeholder="Create a strong password" required>
+            <div class="error-message" id="passwordError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="courseSelect">Choose Your Course *</label>
+            <select id="courseSelect" required>
+              <option value="">-- Select Course --</option>
+              <option value="Programming"> Programming Fundamentals</option>
+              <option value="English"> English Mastery</option>
+              <option value="Science">Science Explorer</option>
+              <option value="Design"> Design Basics</option>
+            </select>
+            <div class="error-message" id="courseError"></div>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="termsAgree" required>
+            <label for="termsAgree">I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></label>
+            <div class="error-message" id="termsError"></div>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <span class="btn-text">Enroll Now</span>
+          
+          </button>
+        </form>
+
+        <div id="enrollMessage" class="success-message"></div>
+      </div>
+    </section>
+
+    <!--Footer-->
+    <footer class="footer">
+      <p>© 2025 ALISHANEST. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank">
+          <img src="images/Facebook.jpg" alt="Facebook">
+        </a>
+        <a href="https://www.instagram.com" target="_blank">
+          <img src="images/instagram.jpg" alt="Instagram">
+        </a>
+        <a href="https://www.youtube.com" target="_blank">
+          <img src="images/youtube.jpg" alt="YouTube">
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

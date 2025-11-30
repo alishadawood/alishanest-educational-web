@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Courses - Alisha Nest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <img src="images/logoaq.jpg" alt="Alisha Nest Logo" />
+      <h2>ALISHANEST</h2>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <div class="dropdown">
+        <a href="courses.html" class="dropbtn">Courses ▼</a>
+        <div class="dropdown-content">
+          <a href="p.course.html">Programming</a>
+          <a href="english.html">English</a>
+          <a href="science.html">Science</a>
+          <a href="design.html" class="active">Design</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <div class="search-container">
+        <input id="search-input" type="text" placeholder="Search design topics..." />
+        <button onclick="searchSite()">Search</button>
+      </div>
+      <button id="theme-toggle">Dark  Mode</button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Design Courses</h1>
+      <p>Learn UI/UX Design, Graphic Design, Web Design and more with practical projects and tutorials.</p>
+    </section>
+
+    <!-- Design Courses Content - 6 Videos -->
+    <section class="experiments-section">
+      <h2>Design Courses & Tutorials</h2>
+      <div class="science-content">
+        <!-- Video 1 -->
+        <div class="experiment-item">
+          <h4>UI/UX Design Basics</h4>
+          <video controls width="100%">
+            <source src="images/uxui.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>Learn fundamental principles of User Interface and User Experience design</p>
+        </div>
+        
+        <!-- Video 2 -->
+        <div class="experiment-item">
+          <h4>Graphic Design Fundamentals</h4>
+          <video controls width="100%">
+            <source src="images/graphic.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>Master color theory, typography, and layout design</p>
+        </div>
+        
+        <!-- Video 3 -->
+        <div class="experiment-item">
+          <h4>Web Design Tutorial</h4>
+          <video controls width="100%">
+            <source src="images/webdesign.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>Create beautiful and responsive website layouts</p>
+        </div>
+
+        <!-- Video 4 -->
+        <div class="experiment-item">
+          <h4>Figma for Beginners</h4>
+          <video controls width="100%">
+            <source src="images/figma.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>Learn Figma from scratch - prototyping and collaboration</p>
+        </div>
+
+        <!-- Video 5 -->
+        <div class="experiment-item">
+          <h4>Adobe Photoshop Basics</h4>
+          <video controls width="100%">
+            <source src="images/photoshop.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>Essential Photoshop tools and techniques for designers</p>
+        </div>
+
+        <!-- Video 6 -->
+        <div class="experiment-item">
+          <h4>Logo Design Masterclass</h4>
+          <video controls width="100%">
+            <source src="images/logo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>Create professional logos and brand identities</p>
+        </div>
+      </div>
+    </section>
+
+   
+ 
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© 2025 ALISHANEST. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank"><img src="images/Facebook.jpg" alt="Facebook"></a>
+        <a href="https://www.instagram.com" target="_blank"><img src="images/instagram.jpg" alt="Instagram"></a>
+        <a href="https://www.youtube.com" target="_blank"><img src="images/youtube.jpg" alt="YouTube"></a>
+      </div>
+    </footer>
+  </main> 
+
+  <script src="script.js"></script>
+</body>
+</html>

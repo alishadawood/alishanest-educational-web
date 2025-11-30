@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In - Alisha Nest</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Sign In Page Specific Styles */
+    .signin-page {
+      padding: 40px 20px;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f5f7fb 0%, #eef2ff 100%);
+    }
+
+    .signin-container {
+      max-width: 450px;
+      width: 100%;
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 20px 40px rgba(67, 97, 238, 0.15);
+      border: 1px solid #e1e5e9;
+    }
+
+    .signin-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .signin-header h1 {
+      color: #4361EE;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .signin-header p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    .signin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      padding: 12px 15px;
+      border: 2px solid #e1e5e9;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: #f8f9fa;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #4361EE;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .remember-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .remember-group input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    .remember-group label {
+      font-weight: normal;
+      font-size: 14px;
+      margin: 0;
+      color: #666;
+    }
+
+    .forgot-password {
+      color: #4361EE;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+
+    .signin-btn {
+      background: #4361EE;
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .signin-btn:hover {
+      background: #3A56D4;
+      transform: translateY(-2px);
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid #e1e5e9;
+    }
+
+    .register-link p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .register-link a {
+      color: #4361EE;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Dark Mode Support */
+    body.dark .signin-page {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    }
+
+    body.dark .signin-container {
+      background: #1f2937;
+      border-color: #374151;
+    }
+
+    body.dark .signin-header h1 {
+      color: #90caf9;
+    }
+
+    body.dark .signin-header p {
+      color: #d1d5db;
+    }
+
+    body.dark .form-group label {
+      color: #f3f4f6;
+    }
+
+    body.dark .form-group input {
+      background: #374151;
+      border-color: #4b5563;
+      color: #f3f4f6;
+    }
+
+    body.dark .form-group input:focus {
+      background: #374151;
+      border-color: #4361EE;
+    }
+
+    body.dark .remember-group label {
+      color: #d1d5db;
+    }
+
+    body.dark .register-link {
+      border-top-color: #4b5563;
+    }
+
+    body.dark .register-link p {
+      color: #d1d5db;
+    }
+
+    /* Success/Error Message */
+    .message {
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      margin-top: 15px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .message.success {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      display: block;
+    }
+
+    .message.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      display: block;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .signin-container {
+        padding: 30px 20px;
+        margin: 0 15px;
+      }
+      
+      .signin-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .form-options {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <img src="images/logoaq.jpg" alt="Alisha Nest Logo" />
+      <h2>ALISHANEST</h2>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <div class="dropdown">
+        <a href="courses.html" class="dropbtn">Courses ▼</a>
+        <div class="dropdown-content">
+          <a href="p.course.html">Programming</a>
+          <a href="english.html">English</a>
+          <a href="science.html">Science</a>
+          <a href="design.html">Design</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="signin.html" class="active">Sign In</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <div class="search-container">
+        <input id="search-input" type="text" placeholder="Search..." />
+        <button onclick="searchSite()">Search</button>
+      </div>
+      <button id="theme-toggle">Dark Mode</button>
+      <div class="profile-option">
+        <a href="signin.html" class="profile-link">
+          <span class="profile-icon">👤</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Sign In Section -->
+    <section class="signin-page">
+      <div class="signin-container">
+        <div class="signin-header">
+          <h1>Sign In</h1>
+          <p>Welcome back! Please sign in to your account</p>
+        </div>
+
+        <form id="signinForm" class="signin-form">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+          </div>
+
+          <div class="form-options">
+            <div class="remember-group">
+              <input type="checkbox" id="rememberMe">
+              <label for="rememberMe">Remember me</label>
+            </div>
+            <a href="#" class="forgot-password">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="signin-btn">
+            Sign In
+          </button>
+        </form>
+
+        <div id="signinMessage" class="message"></div>
+
+        <div class="register-link">
+          <p>Don't have an account? <a href="registration.html">Register here</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© 2025 ALISHANEST. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank">
+          <img src="images/Facebook.jpg" alt="Facebook">
+        </a>
+        <a href="https://www.instagram.com" target="_blank">
+          <img src="images/instagram.jpg" alt="Instagram">
+        </a>
+        <a href="https://www.youtube.com" target="_blank">
+          <img src="images/youtube.jpg" alt="YouTube">
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Sign In Form Handling
+    const signinForm = document.getElementById('signinForm');
+    const signinMessage = document.getElementById('signinMessage');
+
+    if (signinForm) {
+      signinForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const rememberMe = document.getElementById('rememberMe').checked;
+
+        // Simple validation
+        if (!email || !password) {
+          showMessage('Please fill all required fields', 'error');
+          return;
+        }
+
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          showMessage('Please enter a valid email address', 'error');
+          return;
+        }
+
+        // Check if user exists in localStorage
+        const savedUser = localStorage.getItem('userProfile');
+        
+        if (!savedUser) {
+          showMessage('No account found with this email. Please register first.', 'error');
+          return;
+        }
+
+        const userData = JSON.parse(savedUser);
+        
+        // For demo purposes, we'll just check if email matches
+        // In real application, you would verify password from server
+        if (userData.email === email) {
+          // Update login status
+          userData.isLoggedIn = true;
+          userData.lastLogin = new Date().toISOString();
+          if (rememberMe) {
+            userData.rememberMe = true;
+          }
+          localStorage.setItem('userProfile', JSON.stringify(userData));
+
+          // Show success message
+          showMessage(`Welcome back, ${userData.firstName}! Redirecting to home page...`, 'success');
+
+          // Reset form
+          signinForm.reset();
+
+          // Redirect to home page after 2 seconds
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 2000);
+        } else {
+          showMessage('Invalid email or password. Please try again.', 'error');
+        }
+      });
+    }
+
+    function showMessage(message, type) {
+      signinMessage.textContent = message;
+      signinMessage.className = 'message ' + type;
+    }
+
+    // Forgot Password Function
+    document.querySelector('.forgot-password').addEventListener('click', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      
+      if (!email) {
+        showMessage('Please enter your email address to reset password', 'error');
+        return;
+      }
+      
+      showMessage(`Password reset instructions have been sent to ${email}`, 'success');
+    });
+
+    // Theme Toggle
+    let themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+        themeBtn.textContent = document.body.classList.contains("dark") ? "Light Mode" : "Dark Mode";
+      });
+
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+        themeBtn.textContent = "Light Mode";
+      }
+    }
+
+    // Search Function
+    function searchSite() {
+      let input = document.getElementById("search-input");
+      if (!input || !input.value.trim()) {
+        alert("Please type something to search!");
+        return;
+      }
+      
+      let query = input.value.toLowerCase().trim();
+      
+      const searchData = [
+        { page: "index.html", keywords: ["home", "welcome", "articles", "learn", "edulearn", "main"], title: "Home Page" },
+        { page: "courses.html", keywords: ["course", "all courses", "main course", "popular courses", "enroll"], title: "All Courses" },
+        { page: "p.course.html", keywords: ["programming", "coding", "html", "css", "javascript", "python", "web development", "code", "program", "developer"], title: "Programming Courses" },
+        { page: "english.html", keywords: ["english", "language", "grammar", "speaking", "writing", "vocabulary", "communication", "learn english", "english course"], title: "English Courses" },
+        { page: "science.html", keywords: ["science", "physics", "chemistry", "biology", "experiment", "lab", "scientific", "science course", "biology", "chemistry", "physics"], title: "Science Courses" },
+        { page: "design.html", keywords: ["design", "graphic design", "ui ux", "graphic", "figma", "photoshop", "illustrator", "web design", "user interface"], title: "Design Courses" },
+        { page: "about.html", keywords: ["about", "mission", "vision", "offer", "team", "about us", "our story", "who we are"], title: "About Us" },
+        { page: "contact.html", keywords: ["contact", "feedback", "email", "phone", "address", "rate", "get in touch", "contact us", "support"], title: "Contact" }
+      ];
+      
+      let searchResults = searchData.filter(item => 
+        item.keywords.some(keyword => query.includes(keyword))
+      );
+      
+      if (searchResults.length > 0) {
+        window.location.href = searchResults[0].page;
+      } else {
+        alert("No results found for: " + query);
+      }
+    }
+
+    // Auto-fill demo credentials for testing
+    document.addEventListener('DOMContentLoaded', function() {
+      // Check if there's a registered user and pre-fill email
+      const savedUser = localStorage.getItem('userProfile');
+      if (savedUser) {
+        const userData = JSON.parse(savedUser);
+        document.getElementById('email').value = userData.email;
+      }
+    });
+  </script>
+</body>
+</html>

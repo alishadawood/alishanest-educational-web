@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Home-Alisha Dawood</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!--SideBar-->
+  <aside class="sidebar">
+    <div class="logo">
+      <img src="images/logoaq.jpg" alt="EduLearn Logo" />
+      <h2>ALISHANEST</h2>
+    </div>
+
+    <nav class="nav-links">
+      
+      <a href="index.html" class="active">Home</a>
+      <div class="dropdown">
+        <a href="courses.html" class="dropbtn">Courses ▼</a>
+        <div class="dropdown-content">
+          <a href="p.course.html">Programming</a>
+          <a href="english.html">English</a>
+          <a href="science.html">Science</a>
+           <a href="design.html">Design</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      
+    </nav>
+  </aside>
+
+  <!--Main Section-->
+  <main class="main-content">
+    <header class="topbar">
+      <div class="search-container">
+        <input id="search-input" type="text" placeholder="Search..." />
+        <button onclick="searchSite()">Search</button>
+      </div>
+      <button id="theme-toggle">Dark Mode</button>
+       
+        <!-- Profile Option in Topbar -->
+<div class="profile-option">
+  <a href="registration.html" class="profile-link">
+    <span class="profile-icon">👤</span>
+    
+  </a>
+</div>
+      
+      </a>
+    </div>
+    </header>
+
+    <!--Welcome Modal-->
+    <div id="welcomeModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>Welcome to ALISHANEST!</h2>
+        <p>We're excited to have you here. Explore our courses and start learning today!</p>
+        <button id="exploreBtn">Start Exploring</button>
+      </div>
+    </div>
+
+    <!--Hero Section-->
+    <section class="hero">
+      <h1>Welcome to ALISHANEST!</h1>
+      <p>Learn Programming, English,Designing and Science with our interactive lessons and free tutorials.</p>
+    </section>
+
+    <!--Audio Section -->
+    <section class="audio-section">
+      <h3>Listen to our Educational Tune</h3>
+      <audio controls >
+        <source src="images/audio.mp3" type="audio/mp3">
+        Your browser does not support the audio tag.
+      </audio>
+    </section>
+    <!-- Professional Slideshow Section -->
+    <div class="slideshow-container">
+      <div class="slide fade">
+        <img src="images/prosliii.avif" alt="Programming Courses">
+      </div>
+      <div class="slide fade">
+        <img src="images/engslide.jpg" alt="English Language">
+      </div>
+      <div class="slide fade">
+        <img src="images/sciencsliii.jpg" alt="Science Experiments">
+      </div>
+    
+      <!-- Dots Indicator -->
+      <div class="dots-container">
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+      </div>
+    </div>
+        <!--Articles Section-->
+    <section class="articles-section">
+      <h2>Educational Articles</h2>
+      <div class="article-grid">
+        <article class="article-card">
+          <h3>Learn Leadership</h3>
+          <img src="images/leadership.jpeg" alt="Leadership">
+          <div class="article-content">
+            <p class="article-excerpt">Good leadership means inspiring people and leading them towards a common goal.</p>
+            <p class="article-full" style="display: none;">
+              Good leadership involves communication skills, decision making, and team management. A good leader motivates their team and solves their problems. To learn leadership, improve your communication skills, maintain a positive attitude, and learn to listen to others. Practice empathy and lead by example in your daily life.
+            </p>
+            <button class="read-more-btn" onclick="toggleReadMore(this)">Read More →</button>
+          </div>
+        </article>
+
+        <article class="article-card">
+          <h3>Time Management</h3>
+          <img src="images/manageme.jpeg" alt="Time Management">
+          <div class="article-content">
+            <p class="article-excerpt">Time management is very important for students. Use the Pomodoro technique.</p>
+            <p class="article-full" style="display: none;">
+              Time management is the key to success for students. In the Pomodoro technique, study for 25 minutes and take a 5-minute break. Create a daily routine, set priorities, and avoid distractions. Follow a timetable and take regular breaks to maintain mental freshness and improve productivity throughout the day.
+            </p>
+            <button class="read-more-btn" onclick="toggleReadMore(this)">Read More →</button>
+          </div>
+        </article>
+        
+        <article class="article-card">
+          <h3>Why Learn Programming?</h3>
+          <img src="images/pro artical.jpeg" alt="Programming">
+          <div class="article-content">
+            <p class="article-excerpt">Learning programming is very important in today's digital world. Start with Python.</p>
+            <p class="article-full" style="display: none;">
+              Learning programming is essential today because it develops problem-solving skills. Python is a beginner-friendly language. There is growth in programming jobs and the future becomes secure. After learning basic concepts, you can go into web development, app development, or data science. Programming opens doors to many career opportunities.
+            </p>
+            <button class="read-more-btn" onclick="toggleReadMore(this)">Read More →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+       
+
+    <!-- Course Highlights Section -->
+    <section class="course-highlights">
+      <h2>Featured Courses</h2>
+      <div class="highlight-grid">
+        <div class="highlight-card">
+          <img src="images/pro artical.jpeg" alt="Programming">
+          <h3>Programming</h3>
+          <p>Learn web development, Python, and more</p>
+          <a href="p.course.html" class="highlight-btn">Start Learning</a>
+        </div>
+        
+        <div class="highlight-card">
+          <img src="images/engslide.jpg" alt="English">
+          <h3>English Language</h3>
+          <p>Improve speaking, writing, and grammar</p>
+          <a href="english.html" class="highlight-btn">Start Learning</a>
+        </div>
+        
+        <div class="highlight-card">
+          <img src="images/sciencsliii.jpg" alt="Science">
+          <h3>Science</h3>
+          <p>Explore physics, chemistry, and biology</p>
+          <a href="science.html" class="highlight-btn">Start Learning</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© 2025 ALISHANEST All rights reserved.</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank">
+          <img src="images/Facebook.jpg" alt="Facebook">
+        </a>
+        <a href="https://www.instagram.com" target="_blank">
+          <img src="images/instagram.jpg" alt="Instagram">
+        </a>
+        <a href="https://www.youtube.com" target="_blank">
+          <img src="images/youtube.jpg" alt="YouTube">
+        </a>
+
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
